@@ -102,3 +102,6 @@ header{background:rgba(250,252,254,.88);border-bottom:1px solid #cddce6;box-shad
  .original-plan-section .flow-plan{padding:14px}
  .original-plan-section .flow-primary{font-size:13px}
 }
+
+/* Make a previous unpaid checkout easy to resume or leave without losing its code. */
+#waiting .flow-panel .linkbutton{display:block;margin:7px auto;text-align:center}#retryCheckout{margin-top:12px}#waitingHome{font-size:13px}.payment-first:has(#landing:not([hidden])) #landingStatus{color:#9de0ff}.payment-first:has(#landing:not([hidden])) #landingStatus.is-error{color:#ffc4b7}.original-hero h1 span{text-shadow:none;color:#b4d6ff}
