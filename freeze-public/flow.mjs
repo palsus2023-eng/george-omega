@@ -1,3 +1,3 @@
-export const hostedFileLimit=5*1024*1024;
+export const hostedFileLimit=10*1024*1024;
 export function routeForEntitlement(d){if(d?.paid!==true)return 'waiting';const count=d.remaining??d.allowance;if(!Number.isInteger(count)||count<0)return 'waiting';return count===0?'exhausted':'upload';}
 export function validFiles(old,added,maxFiles=20){const accepted=[...old],rejected=[];let total=accepted.reduce((n,f)=>n+f.size,0);for(const f of added){if(!f?.name||f.name.length>255||!Number.isSafeInteger(f.size)||f.size<0||accepted.length>=maxFiles||total+f.size>hostedFileLimit){rejected.push(f?.name||'File');continue;}accepted.push(f);total+=f.size;}return {accepted,rejected};}
