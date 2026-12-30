@@ -1,8 +1,11 @@
 // Staged client integration. Do not publish against an inactive backend.
 const API='https://freeze-payment-api.onrender.com',KEY='FREEZE-hosted-access-v1',encoder=new TextEncoder(),hex=x=>[...new Uint8Array(x)].map(n=>n.toString(16).padStart(2,'0')).join(''),sha=async x=>hex(await crypto.subtle.digest('SHA-256',x));
 const random=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
-export function savedMembership(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}}
-export function clearMembership(){localStorage.removeItem(KEY)}
+let sessionMembership=null;
+export function savedMembership(){try{return JSON.parse(localStorage.getItem(KEY)||'null')||sessionMembership}catch{return sessionMembership}}
+export function useSessionMembership(entry,removePersistent=false){sessionMembership=entry||null;if(removePersistent&&entry){const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.token===entry.token&&saved?.plan===entry.plan)localStorage.removeItem(KEY)}}
+export function lockSessionMembership(){sessionMembership=null}
+export function clearMembership(){sessionMembership=null;localStorage.removeItem(KEY)}
 export function restoreMembership(token,plan='monthly'){if(!/^[a-f0-9]{64}$/.test(token)||!['monthly','single'].includes(plan))throw Error('Invalid paid access key');const entry={token,plan};localStorage.setItem(KEY,JSON.stringify(entry));return entry;}
 async function call(path,{method='GET',token,headers={},body}={}){const res=await fetch(API+path,{method,headers:{...(token?{Authorization:'Bearer '+token}:{}),...headers},body,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok){let d;try{d=await res.json()}catch{}throw Error(d?.error||'Hosted vault unavailable; keep your local capsule and do not pay again.')}return res;}
 export async function getVaultStatus(){let r=await call('/health');let s=await r.json();return {active:s.active===true,storage:s.storageBindings===true}}
