@@ -9,6 +9,7 @@ export function hasPreviousCheckout(){return previousCheckouts().length>0}
 export async function recoverPreviousPaid(){for(const entry of previousCheckouts().slice(0,10)){const status=await getEntitlement(entry);if(status.paid===true){const current=savedMembership();if(current&&current.token!==entry.token)archiveEntry(current);restoreMembership(entry.token,entry.plan);return {entry,status}}}return null}
 export function savedMembership(){try{return JSON.parse(localStorage.getItem(KEY)||'null')||sessionMembership}catch{return sessionMembership}}
 export function useSessionMembership(entry,removePersistent=false){sessionMembership=entry||null;if(removePersistent&&entry){const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.token===entry.token&&saved?.plan===entry.plan)localStorage.removeItem(KEY)}}
+export function selectAccountMembership(entry){if(!entry)return;const prior=savedMembership();if(prior&&prior.token!==entry.token)archiveEntry(prior);localStorage.removeItem(KEY);useSessionMembership(entry);}
 export function lockSessionMembership(){sessionMembership=null}
 export function clearMembership(){sessionMembership=null;localStorage.removeItem(KEY)}
 export function restoreMembership(token,plan='monthly'){if(!/^[a-f0-9]{64}$/.test(token)||!['monthly','single'].includes(plan))throw Error('Invalid paid access key');const entry={token,plan};localStorage.setItem(KEY,JSON.stringify(entry));return entry;}
