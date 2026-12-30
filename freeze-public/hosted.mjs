@@ -37,3 +37,5 @@ export async function uploadEncryptedCapsule({id,key,container,entry=savedMember
 if(container.byteLength>10*1024*1024+65536+56)throw Error('Hosted capsule exceeds 10 MiB evidence allowance.');const secret=await retrievalSecret(id,key);const sha256=await sha(container);const accessHash=await sha(encoder.encode(secret));const r=await (await call('/api/capsules',{method:'POST',token:entry.token,headers:{'Content-Type':'application/octet-stream','X-Capsule-Id':id,'X-Access-Hash':accessHash,'X-Ciphertext-Sha256':sha256},body:container})).json();if(!r.ok||r.id!==id||r.sha!==sha256||r.status!=='sealed')throw Error('Hosted integrity verification not confirmed. Keep the local capsule.');return r;}
 export async function retrieveEncryptedCapsule(id,key){if(!/^[a-f0-9-]{36}$/.test(id)||key.length<12)throw Error('Enter your capsule ID and private key.');const token=await retrievalSecret(id,key),response=await call('/api/capsules/'+encodeURIComponent(id),{token});return new Uint8Array(await response.arrayBuffer());}
 
+
+export function restoreRecovery(token,plan){const old=savedMembership();if(old&&old.token!==token)archiveEntry(old);return restoreMembership(token,plan)}
