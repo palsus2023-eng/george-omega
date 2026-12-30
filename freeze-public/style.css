@@ -25,3 +25,6 @@
 
 /* Keep the primary five-step workflow prominent; put advanced controls in help. */
 .simple-steps{font-size:12px;line-height:1.45;color:var(--muted);margin:4px 0 14px}.footer-help{width:100%;max-width:720px;margin:0 auto}.footer-help>summary{cursor:pointer;font-size:13px}.camera-native{border:0;padding:0;margin:8px 0}.camera-native>summary{font-size:14px;cursor:pointer}.dash-actions details{padding:8px 0;margin:0}.dash-actions details button{margin-top:8px}#resultDashboard{margin:10px 0 8px}#result>details,#dashboard>details{margin-top:12px}#result .capsule-id{overflow-wrap:anywhere}#openControls[hidden]{display:none}
+
+/* Keep mobile inputs readable without Safari zooming beyond the viewport. */
+@media(max-width:650px){.brand>div{min-width:0;overflow-wrap:anywhere}.brand h1 span,.brand p{white-space:normal;overflow-wrap:anywhere}.card,.workspace{max-width:100%;min-width:0}input:not([type=checkbox]),select,textarea{font-size:16px}.page,footer{width:calc(100% - 24px);max-width:100%;overflow-wrap:anywhere}}
